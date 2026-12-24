@@ -115,13 +115,13 @@ nav a{position:relative}nav a::after{content:"";position:absolute;left:0;bottom:
 <a href="#work"><div class="ph b"><span>Project 02</span></div><p>Verde Skincare <small>Packaging</small></p></a>
 <a href="#work"><div class="ph c"><span>Project 03</span></div><p>Orbit Fintech <small>Website</small></p></a>
 </div>
-<div class="stats"><div><b>120+</b><span>Brands launched</span></div><div><b>14</b><span>Countries served</span></div><div><b>8 yrs</b><span>Of craft</span></div><div><b>98%</b><span>Client retention</span></div></div>
+<div class="stats"><div><b>15+</b><span>Industries Served</span></div><div><b>55+</b><span>Projects Completed</span></div><div><b>6 yrs</b><span>Of Craft</span></div><div><b>98%</b><span>Client Retention</span></div></div>
 </section>
 <section><div class="eye">Capabilities</div><h2>Everything your brand needs,<br>under one roof.</h2>
 <div style="margin-top:44px;border-top:1px solid var(--line)">
 <a class="lnk" href="#services">Logo design<span>01</span></a><a class="lnk" href="#services">Brand identity<span>02</span></a><a class="lnk" href="#services">Packaging<span>03</span></a><a class="lnk" href="#services">Social media<span>04</span></a><a class="lnk" href="#services">Ads &amp; campaigns<span>05</span></a><a class="lnk" href="#services">Websites<span>06</span></a></div></section>
-<section><div class="eye">Featured case study</div><div class="feat"><div class="ph b"><span>Case study cover — Verde Skincare packaging</span></div>
-<div><h2>Verde Skincare: from unknown startup to shelf favourite.</h2><p class="lead">We built a new identity, a packaging system and a launch campaign that tripled retail sell-through in six months.</p><div class="stats" style="margin-top:0"><div><b>3×</b><span>Sell-through</span></div><div><b>+240%</b><span>Social reach</span></div></div><br><a class="btn" href="#work">See all work</a></div></div>
+<section><div class="eye">Featured client project</div><div class="feat"><div class="ph b"><span>Gupta Sandwich — Menu design</span></div>
+<div><h2>Gupta Sandwich: A Partnership Built on Trust.</h2><p class="lead">We designed Gupta Sandwich’s menu board, takeaway menu, and printed menu. Now in our fourth project together, we’re proud of the trust and partnership we’ve built.</p><div class="stats" style="margin-top:0"><div><b>04</b><span>Projects Completed</span></div><div><b>100%</b><span>Client Retention</span></div></div><br><a class="btn" href="#work">See all work</a></div></div>
 <div class="grid"><div class="ph c"><span>Detail shot — label system</span></div><div class="ph a"><span>Detail shot — campaign</span></div></div></section>
 <section><div class="eye">How we work</div><h2>A clear process, no surprises.</h2>
 <div class="steps"><div><b>01</b><h3>Discover</h3><p>We learn your business, audience and goals before touching a pixel.</p></div><div><b>02</b><h3>Define</h3><p>Strategy, positioning and a creative direction we agree on together.</p></div><div><b>03</b><h3>Design</h3><p>Concepts, refinement and a complete, flexible system.</p></div><div><b>04</b><h3>Deliver</h3><p>Final files, guidelines and launch support so it all holds together.</p></div></div></section>
@@ -188,7 +188,7 @@ document.querySelectorAll('h1').forEach(h=>{h.innerHTML=h.innerHTML.split('<br>'
 if(rm)return;
 const els=document.querySelectorAll('section>.eye,section>h2,section>.lead,section>.btn,.grid>*,.steps>div,.stats>div,.lnk,.feat>*,.two>*,.logos>div,.hero>*,.marq');
 els.forEach(e=>{e.classList.add('rv');e.style.transitionDelay=([...e.parentNode.children].indexOf(e)%4*90)+'ms'});
-function count(b){const t=b.textContent,m=t.match(/\d+/);if(!m)return;const n=+m[0],s=performance.now();(function f(now){const p=Math.min((now-s)/1400,1),v=Math.round(n*(1-Math.pow(1-p,3)));b.textContent=t.replace(m[0],v);if(p<1)requestAnimationFrame(f)})(s)}
+function count(b){const t=b.textContent,m=t.match(/\d+/);if(!m)return;const n=+m[0],s=performance.now();(function f(now){const p=Math.min((now-s)/1400,1),v=Math.round(n*(1-Math.pow(1-p,3)));b.textContent=t.replace(m[0],String(v).padStart(m[0].length,'0'));if(p<1)requestAnimationFrame(f)})(s)}
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;const e=x.target;e.classList.add('in');io.unobserve(e);setTimeout(()=>{e.style.transitionDelay=''},1300);const b=e.matches('.stats>div')&&e.querySelector('b');if(b)count(b)}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
 els.forEach(e=>io.observe(e));
 const bar=document.createElement('div');bar.className='bar';document.body.appendChild(bar);
