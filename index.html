@@ -89,6 +89,24 @@ nav a{position:relative}nav a::after{content:"";position:absolute;left:0;bottom:
 .pi img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}.pi:hover img{transform:scale(1.04)}
 .pi figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 20px 18px;background:linear-gradient(transparent,rgba(10,6,18,.88));color:var(--fg);font-size:13px;letter-spacing:.1em;text-transform:uppercase}
 .flogo{height:24px;width:auto;vertical-align:middle;margin-left:6px;position:relative;top:-2px}
+/* project imagery */
+.card{margin:0;min-width:0;display:flex;flex-direction:column}
+.card>div{border-radius:14px;overflow:hidden;border:1px solid var(--line);aspect-ratio:1;background:var(--card);transition:border-color .4s}
+.card img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.card:hover>div{border-color:#6a52c4}.card:hover img{transform:scale(1.04)}
+.card figcaption{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:4px 16px;margin:12px 2px 0;font-size:15px}
+.card small{display:block;color:var(--mut);font-size:13px}.card em{font-style:normal;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}
+.hero .card:nth-child(1){grid-column:span 7}.hero .card:nth-child(2){grid-column:span 5}.hero .card>div{aspect-ratio:auto;flex:1;position:relative;min-height:260px}.hero .card img{position:absolute;inset:0}
+.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.gallery .wide{grid-column:1/-1}.gallery .wide>div{aspect-ratio:1655/950}
+.pair .card>div{aspect-ratio:16/9}
+.clients{overflow:hidden;margin-top:44px;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.clients ul{display:flex;width:max-content;list-style:none;padding:0;margin:0;animation:m 40s linear infinite}.clients:hover ul{animation-play-state:paused}
+.clients li{flex:none;width:200px;height:110px;margin-right:16px;padding:18px;background:#fff;border-radius:12px;display:flex;align-items:center;justify-content:center}
+.clients img{max-width:100%;max-height:100%;width:auto;height:auto}
+@media(max-width:760px){.hero .card{grid-column:span 12!important}.hero .card>div{aspect-ratio:4/3;flex:none}.gallery{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.clients ul{animation:none;width:auto;flex-wrap:wrap;gap:16px 0}.clients li[aria-hidden]{display:none}}
+@media(min-width:761px){.hero .card:nth-child(1)>div{aspect-ratio:1655/950;flex:none}}
+@media(max-width:760px){.hero .card:nth-child(1)>div{aspect-ratio:1655/950}}
 </style>
 </head>
 <body>
@@ -105,41 +123,43 @@ nav a{position:relative}nav a::after{content:"";position:absolute;left:0;bottom:
 <h1>Design that<br>makes brands<br>impossible to ignore.</h1>
 <p class="lead">Logos, socials, packaging, brand identity, ads, websites—if it needs design, we’ve got it.</p>
 <a class="btn f" href="#work">View our work</a> &nbsp; <a class="btn" href="#services">What we do</a>
-<div class="hero"><div class="ph a"><span>Hero image — brand identity showcase</span></div><div class="ph b"><span>Packaging mockup</span></div></div>
+<div class="hero"><figure class="card"><div><img src="images/brand-oxirich.jpg" alt="Oxirich — Brand identity" loading="lazy" width="1600" height="918"></div><figcaption><span>Oxirich<small>Brand identity</small></span></figcaption></figure><figure class="card"><div><img src="images/packaging-kokum.jpg" alt="Kokum Elixir — Packaging" loading="lazy" width="1374" height="1145"></div><figcaption><span>Kokum Elixir<small>Packaging</small></span><em>Designed with Colour Curves</em></figcaption></figure></div>
 </section>
 <div class="marq"><div>Logos — Brand Identity — Packaging — Social — Ads — Websites — Logos — Brand Identity — Packaging — Social — Ads — Websites — Logos — Brand Identity — Packaging — Social — Ads — Websites — </div></div>
 <section>
 <div class="eye">Selected work</div><h2>Recent projects</h2>
 <div class="grid work">
-<a href="#work"><div class="ph a"><span>Project 01</span></div><p>Nordlicht Coffee <small>Identity</small></p></a>
-<a href="#work"><div class="ph b"><span>Project 02</span></div><p>Verde Skincare <small>Packaging</small></p></a>
-<a href="#work"><div class="ph c"><span>Project 03</span></div><p>Orbit Fintech <small>Website</small></p></a>
+<figure class="card"><div><img src="images/packaging-cafesta.jpg" alt="Cafesta — Packaging" loading="lazy" width="1254" height="1254"></div><figcaption><span>Cafesta<small>Packaging</small></span></figcaption></figure>
+<figure class="card"><div><img src="images/social-jewellery.jpg" alt="Jewellery campaign — Social media" loading="lazy" width="1254" height="1254"></div><figcaption><span>Jewellery campaign<small>Social media</small></span><em>Designed with iDigitalise</em></figcaption></figure>
+<figure class="card"><div><img src="images/web-vrtech.jpg" alt="VRTech — Website banner" loading="lazy" width="1254" height="1254"></div><figcaption><span>VRTech<small>Website banner</small></span></figcaption></figure>
 </div>
 <div class="stats"><div><b>15+</b><span>Industries Served</span></div><div><b>55+</b><span>Projects Completed</span></div><div><b>6 yrs</b><span>Of Craft</span></div><div><b>98%</b><span>Client Retention</span></div></div>
 </section>
 <section><div class="eye">Capabilities</div><h2>Everything your brand needs,<br>under one roof.</h2>
 <div style="margin-top:44px;border-top:1px solid var(--line)">
 <a class="lnk" href="#services">Logo design<span>01</span></a><a class="lnk" href="#services">Brand identity<span>02</span></a><a class="lnk" href="#services">Packaging<span>03</span></a><a class="lnk" href="#services">Social media<span>04</span></a><a class="lnk" href="#services">Ads &amp; campaigns<span>05</span></a><a class="lnk" href="#services">Websites<span>06</span></a></div></section>
-<section><div class="eye">Featured client project</div><div class="feat"><div class="ph b"><span>Gupta Sandwich — Menu design</span></div>
+<section><div class="eye">Featured client project</div><div class="feat"><figure class="card"><div><img src="images/gupta-trifold.jpg" alt="Gupta Sandwich — Tri-fold menu" loading="lazy" width="1254" height="1254"></div><figcaption><span>Gupta Sandwich<small>Tri-fold menu</small></span></figcaption></figure>
 <div><h2>Gupta Sandwich: A Partnership Built on Trust.</h2><p class="lead">We designed Gupta Sandwich’s menu board, takeaway menu, and printed menu. Now in our fourth project together, we’re proud of the trust and partnership we’ve built.</p><div class="stats" style="margin-top:0"><div><b>04</b><span>Projects Completed</span></div><div><b>100%</b><span>Client Retention</span></div></div><br><a class="btn" href="#work">See all work</a></div></div>
-<div class="grid"><div class="ph c"><span>Detail shot — label system</span></div><div class="ph a"><span>Detail shot — campaign</span></div></div></section>
+<div class="grid pair"><figure class="card"><div><img src="images/gupta-menu.jpg" alt="Gupta Sandwich — Printed menu" loading="lazy" width="1600" height="800"></div><figcaption><span>Gupta Sandwich<small>Printed menu</small></span></figcaption></figure><figure class="card"><div><img src="images/gupta-board.jpg" alt="Gupta Sandwich — Menu boards" loading="lazy" width="1600" height="900"></div><figcaption><span>Gupta Sandwich<small>Menu boards</small></span></figcaption></figure></div></section>
 <section><div class="eye">How we work</div><h2>A clear process, no surprises.</h2>
 <div class="steps"><div><b>01</b><h3>Discover</h3><p>We learn your business, audience and goals before touching a pixel.</p></div><div><b>02</b><h3>Define</h3><p>Strategy, positioning and a creative direction we agree on together.</p></div><div><b>03</b><h3>Design</h3><p>Concepts, refinement and a complete, flexible system.</p></div><div><b>04</b><h3>Deliver</h3><p>Final files, guidelines and launch support so it all holds together.</p></div></div></section>
-<section><div class="eye">Kind words</div><h2>What clients say.</h2>
-<div class="grid"><div class="quote"><p>They understood our brand better than we did. The new identity changed how people see us.</p><small>Founder, Nordlicht Coffee</small></div><div class="quote"><p>Fast, thoughtful and genuinely premium. Our packaging finally matches our product.</p><small>CEO, Verde Skincare</small></div><div class="quote"><p>The website launched on time and our enquiries doubled within a month.</p><small>Marketing Lead, Orbit Fintech</small></div></div>
-<div class="logos"><div>Nordlicht</div><div>Verde</div><div>Orbit</div><div>Kite</div><div>Mono</div><div>Lumen</div></div></section>
+<section><div class="eye">Our clients</div><h2>Brands we’ve worked with.</h2>
+<div class="clients"><ul><li><img src="images/clients/gupta.png" alt="Gupta Sandwich" width="480" height="156"></li><li><img src="images/clients/kokum.png" alt="Kokum Elixir" width="222" height="200"></li><li><img src="images/clients/pali.png" alt="Pali Village" width="397" height="200"></li><li><img src="images/clients/french-terrain.png" alt="French Terrain" width="226" height="200"></li><li><img src="images/clients/anjali.png" alt="Anjali Enterprises" width="217" height="200"></li><li><img src="images/clients/swarnakayu.png" alt="Swarnakayu Ayurveda Wellness" width="480" height="183"></li><li><img src="images/clients/karekar.png" alt="Karekar & Associates" width="480" height="94"></li><li><img src="images/clients/wise-asset.png" alt="Wise-Asset Finvest" width="254" height="200"></li><li><img src="images/clients/brandaid.png" alt="Brandaid Multimedia" width="480" height="132"></li><li><img src="images/clients/colour-curves.png" alt="Colour Curves" width="260" height="200"></li><li aria-hidden="true"><img src="images/clients/gupta.png" alt="" width="480" height="156"></li><li aria-hidden="true"><img src="images/clients/kokum.png" alt="" width="222" height="200"></li><li aria-hidden="true"><img src="images/clients/pali.png" alt="" width="397" height="200"></li><li aria-hidden="true"><img src="images/clients/french-terrain.png" alt="" width="226" height="200"></li><li aria-hidden="true"><img src="images/clients/anjali.png" alt="" width="217" height="200"></li><li aria-hidden="true"><img src="images/clients/swarnakayu.png" alt="" width="480" height="183"></li><li aria-hidden="true"><img src="images/clients/karekar.png" alt="" width="480" height="94"></li><li aria-hidden="true"><img src="images/clients/wise-asset.png" alt="" width="254" height="200"></li><li aria-hidden="true"><img src="images/clients/brandaid.png" alt="" width="480" height="132"></li><li aria-hidden="true"><img src="images/clients/colour-curves.png" alt="" width="260" height="200"></li></ul></div></section>
 <section class="cta"><h2>Have a project in mind?</h2><a class="btn f" href="#contact">Let’s talk</a></section>
 </div>
 
 <div class="view" id="work">
-<section><div class="eye">Portfolio</div><h1>Our work</h1><p class="lead">A selection of identities, packaging, campaigns and digital products. Replace the placeholders with your project imagery.</p>
-<div class="grid work">
-<a><div class="ph a"><span>Nordlicht — Identity</span></div><p>Nordlicht Coffee <small>Logo · Identity</small></p></a>
-<a><div class="ph b"><span>Verde — Packaging</span></div><p>Verde Skincare <small>Packaging</small></p></a>
-<a><div class="ph c"><span>Orbit — Website</span></div><p>Orbit Fintech <small>Web · UI</small></p></a>
-<a><div class="ph c"><span>Kite — Social</span></div><p>Kite Athletics <small>Social · Ads</small></p></a>
-<a><div class="ph a"><span>Mono — Identity</span></div><p>Mono Architects <small>Brand system</small></p></a>
-<a><div class="ph b"><span>Lumen — Campaign</span></div><p>Lumen Home <small>Ads</small></p></a>
+<section><div class="eye">Portfolio</div><h1>Our work</h1><p class="lead">A selection of identities, packaging, campaigns and digital products.</p>
+<div class="grid gallery">
+<figure class="card wide"><div><img src="images/brand-oxirich.jpg" alt="Oxirich — Brand identity" loading="lazy" width="1600" height="918"></div><figcaption><span>Oxirich<small>Brand identity</small></span></figcaption></figure>
+<figure class="card"><div><img src="images/packaging-kokum.jpg" alt="Kokum Elixir — Packaging" loading="lazy" width="1374" height="1145"></div><figcaption><span>Kokum Elixir<small>Packaging</small></span><em>Designed with Colour Curves</em></figcaption></figure>
+<figure class="card"><div><img src="images/packaging-cafesta.jpg" alt="Cafesta — Packaging" loading="lazy" width="1254" height="1254"></div><figcaption><span>Cafesta<small>Packaging</small></span></figcaption></figure>
+<figure class="card"><div><img src="images/magazine-europegirl.jpg" alt="Europe Girl Cosmetics — Magazine artwork" loading="lazy" width="1254" height="1254"></div><figcaption><span>Europe Girl Cosmetics<small>Magazine artwork</small></span><em>Designed with Brandaid</em></figcaption></figure>
+<figure class="card"><div><img src="images/brochure-zeilesant.jpg" alt="Zeilesant Marcom — Brochure" loading="lazy" width="1254" height="1254"></div><figcaption><span>Zeilesant Marcom<small>Brochure</small></span><em>Designed with Colour Curves</em></figcaption></figure>
+<figure class="card"><div><img src="images/social-jewellery.jpg" alt="Jewellery campaign — Social media" loading="lazy" width="1254" height="1254"></div><figcaption><span>Jewellery campaign<small>Social media</small></span><em>Designed with iDigitalise</em></figcaption></figure>
+<figure class="card"><div><img src="images/web-vrtech.jpg" alt="VRTech — Website banner" loading="lazy" width="1254" height="1254"></div><figcaption><span>VRTech<small>Website banner</small></span></figcaption></figure>
+<figure class="card"><div><img src="images/banner-amatriciana.jpg" alt="Amatriciana — Outdoor banner" loading="lazy" width="1254" height="1254"></div><figcaption><span>Amatriciana<small>Outdoor banner</small></span></figcaption></figure>
+<figure class="card"><div><img src="images/gupta-trifold.jpg" alt="Gupta Sandwich — Menu design" loading="lazy" width="1254" height="1254"></div><figcaption><span>Gupta Sandwich<small>Menu design</small></span></figcaption></figure>
 </div></section>
 </div>
 
@@ -153,13 +173,13 @@ nav a{position:relative}nav a::after{content:"";position:absolute;left:0;bottom:
 <div class="svc"><b>05</b><h3>Ads &amp; campaigns</h3><p>Creative that stops the scroll and drives results.</p></div>
 <div class="svc"><b>06</b><h3>Websites</h3><p>Fast, responsive, beautifully crafted sites that convert.</p></div>
 </div>
-<div class="grid"><figure class="pi"><img src="images/concept-development.jpg" alt="Concept development: research, ideation, concept and refinement sketched in a notebook" loading="lazy" width="1672" height="941"><figcaption>01 / Concept Development</figcaption></figure><figure class="pi"><img src="images/brand-identity-system.jpg" alt="Brand identity system: brand guidelines book with logo, colour, typography and applications" loading="lazy" width="1670" height="942"><figcaption>02 / Brand Identity System</figcaption></figure></div>
+<div class="grid"><figure class="pi"><img src="images/concept-development.jpg" alt="Concept development: research, ideation, concept and refinement sketched in a notebook" loading="lazy" width="1672" height="941"><figcaption>01 / Concept Development</figcaption></figure><figure class="pi"><img src="images/brand-oxirich.jpg" alt="Oxirich brand identity: logo, colour palette and applications" loading="lazy" width="1600" height="918"><figcaption>02 / Brand Identity System</figcaption></figure></div>
 </section>
 </div>
 
 <div class="view" id="about">
 <section><div class="eye">The studio</div><h1 class="about-h1">Distinctive ideas.<br>Meticulous execution.</h1>
-<div class="two about" style="margin-top:60px"><div class="team"><img src="images/team-portrait.jpg" alt="The AltSeven Studio team" width="870" height="980"></div>
+<div class="two about" style="margin-top:60px"><div class="team"><img src="images/studio.jpg" alt="AltSeven Studio" width="1086" height="1448"></div>
 <div><div class="eye">Alternate Thinking. Elevated Design.</div><h2>We believe great design begins with a different perspective.</h2><p class="lead">AltSeven is an independent creative studio bringing fresh ideas to life through thoughtful design. From building distinctive brand identities to creating meaningful digital experiences, we help businesses express who they are and stand apart.</p><p class="lead" style="margin-top:-12px">We question the ordinary, explore the unexpected, and find creative ways to make ideas matter. Because for us, design isn’t just about looking different. It’s about making a difference.</p><a class="btn f" href="#contact">Work with us</a></div></div>
 <div class="grid"><div class="svc"><b>Clarity</b><p>Simple ideas, executed precisely.</p></div><div class="svc"><b>Craft</b><p>Every detail is considered.</p></div><div class="svc"><b>Partnership</b><p>We work as an extension of your team.</p></div></div>
 </section>
@@ -192,7 +212,7 @@ function count(b){const t=b.textContent,m=t.match(/\d+/);if(!m)return;const n=+m
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;const e=x.target;e.classList.add('in');io.unobserve(e);setTimeout(()=>{e.style.transitionDelay=''},1300);const b=e.matches('.stats>div')&&e.querySelector('b');if(b)count(b)}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
 els.forEach(e=>io.observe(e));
 const bar=document.createElement('div');bar.className='bar';document.body.appendChild(bar);
-const hd=document.querySelector('header'),px=document.querySelectorAll('.hero .ph,.feat .ph');let ly=0;
+const hd=document.querySelector('header'),px=document.querySelectorAll('.hero .ph');let ly=0;
 function sc(){const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;bar.style.transform=`scaleX(${h>0?y/h:0})`;hd.classList.toggle('hide',y>ly&&y>200);ly=y;px.forEach(p=>{if(!p.offsetParent)return;const r=p.getBoundingClientRect();p.style.setProperty('--py',((r.top+r.height/2-innerHeight/2)*-.06)+'px')})}
 addEventListener('scroll',sc,{passive:true});sc();
 if(matchMedia('(pointer:fine)').matches){const g=document.createElement('div');g.className='glow';document.body.appendChild(g);addEventListener('mousemove',e=>{g.style.transform=`translate(${e.clientX-300}px,${e.clientY-300}px)`},{passive:true})}
