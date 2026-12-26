@@ -189,7 +189,7 @@ nav a{position:relative}nav a::after{content:"";position:absolute;left:0;bottom:
 <section><div class="eye">Contact</div><h1>Let’s build<br>something great.</h1>
 <div class="two" style="margin-top:60px">
 <div><p class="lead" style="margin-top:0">Tell us about your project. We reply within one business day.</p><ul class="cinfo"><li><small>Email</small><a href="mailto:altsevenstudio@gmail.com">altsevenstudio@gmail.com</a></li><li><small>Phone</small><a href="tel:+918433892345">+91 84338 92345</a></li><li><small>WhatsApp</small><a href="https://wa.me/918433892345" target="_blank" rel="noopener">+91 84338 92345</a></li><li><small>Studio</small>A-116, Great Eastern Chamber, Sector 11, CBD Belapur, Navi Mumbai, Maharashtra 400614</li></ul><div class="soc"><a href="https://www.instagram.com/altsevenstudio?knvt=bnkxamwxNnpjNGxu" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/profile.php?id=61590486102403" target="_blank" rel="noopener">Facebook</a><a href="https://www.threads.com/@altsevenstudio?igshid=NTc4MTIwNjQ2YQ==" target="_blank" rel="noopener">Threads</a><a href="https://www.youtube.com/@AltSevenStudio" target="_blank" rel="noopener">YouTube</a><a href="https://www.linkedin.com/in/altseven-studio-6782133a1?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_ios" target="_blank" rel="noopener">LinkedIn</a><a href="https://wa.me/918433892345" target="_blank" rel="noopener">WhatsApp</a></div></div>
-<div><input placeholder="Name" aria-label="Name"><input placeholder="Email" type="email" aria-label="Email"><select aria-label="Service"><option>Logo design</option><option>Brand identity</option><option>Packaging</option><option>Social media</option><option>Ads</option><option>Website</option><option>Others</option></select><textarea rows="4" placeholder="Tell us about your project" aria-label="Message"></textarea><br><br><button class="btn f" style="cursor:pointer;font:inherit" onclick="this.textContent='Thanks — we’ll be in touch.'">Send enquiry</button></div>
+<form id="cform" action="https://formsubmit.co/altsevenstudio@gmail.com" method="POST"><input name="name" placeholder="Name" aria-label="Name" autocomplete="name" required><input name="email" placeholder="Email" type="email" aria-label="Email" autocomplete="email" required><select name="service" aria-label="Service"><option>Logo design</option><option>Brand identity</option><option>Packaging</option><option>Social media</option><option>Ads</option><option>Website</option><option>Others</option></select><textarea name="message" rows="4" placeholder="Tell us about your project" aria-label="Message" required></textarea><input type="hidden" name="_subject" value="New enquiry from altsevenstudio.com"><input type="hidden" name="_template" value="table"><input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none"><br><br><button type="submit" class="btn f" style="cursor:pointer;font:inherit">Send enquiry</button><p id="cstatus" role="status"></p></form>
 </div></section>
 </div>
 </main>
@@ -217,6 +217,27 @@ function sc(){const y=scrollY,h=document.documentElement.scrollHeight-innerHeigh
 addEventListener('scroll',sc,{passive:true});sc();
 if(matchMedia('(pointer:fine)').matches){const g=document.createElement('div');g.className='glow';document.body.appendChild(g);addEventListener('mousemove',e=>{g.style.transform=`translate(${e.clientX-300}px,${e.clientY-300}px)`},{passive:true})}
 })();
+const cf=document.getElementById('cform');
+cf.addEventListener('submit',async e=>{
+e.preventDefault();
+const d=Object.fromEntries(new FormData(cf));
+if(d._honey)return;
+const btn=cf.querySelector('button'),st=document.getElementById('cstatus');
+const wa='https://wa.me/918433892345?text='+encodeURIComponent(`New enquiry\nName: ${d.name}\nEmail: ${d.email}\nService: ${d.service}\nMessage: ${d.message}`);
+window.open(wa,'_blank','noopener');
+const link=`<a href="${wa}" target="_blank" rel="noopener" style="text-decoration:underline">Open WhatsApp</a>`;
+btn.disabled=true;st.textContent='Sending your enquiry…';
+try{
+const r=await fetch('https://formsubmit.co/ajax/altsevenstudio@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)});
+const j=await r.json();
+if(!r.ok||String(j.success)!=='true')throw new Error(j.message);
+st.innerHTML='Enquiry emailed. To send it on WhatsApp too, press send in the chat. '+link;
+cf.reset();
+}catch(err){
+st.innerHTML='The email could not be sent. Please send your enquiry on WhatsApp. '+link;
+}
+btn.disabled=false;
+});
 addEventListener('hashchange',route);route();
 </script>
 </body>
